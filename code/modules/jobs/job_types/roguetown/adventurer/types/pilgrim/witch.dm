@@ -22,7 +22,7 @@
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN, // OV Edit - staves skill moved to all witch subclasses for parity, moved out of old magick exclusive
-		/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE // OV Edit - arcana crafting skill for ALL da witches so they can actually do transmutation properly
+		/datum/skill/magic/arcane = SKILL_LEVEL_APPRENTICE // OV Edit - arcana crafting skill for ALL da witches so they can actually do transmutation properly
 	)
 	maximum_possible_slots = 20 // Should not fill, just a hack to make it shows what types of towners are in round
 
@@ -54,13 +54,13 @@
 		skillchoice = witchprefs["witch_skills"]
 	if(!classchoice)
 		var/classes = list("Old Magick", "Godsblood", "Mystagogue")
-		classchoice = input(H, "How do your powers manifest?", "THE OLD WAYS") as anything in classes
+		classchoice = tgui_input_list(H, "How do your powers manifest?", "THE OLD WAYS", classes)
 	if(!shapeshiftchoice)
 		var/shapeshifts = list("Zad", "Cat", "Cat (Black)", "Bat", "Lesser Volf", "Cabbit", "Small Rous", "Lesser Venard")
-		shapeshiftchoice = input(H, "What form does your second skin take?", "THE OLD WAYS") as anything in shapeshifts
+		shapeshiftchoice = tgui_input_list(H, "What form does your second skin take?", "THE OLD WAYS", shapeshifts)
 	if(!skillchoice)
 		var/skillsets = list("Herbalist", "Forager")
-		skillchoice = input(H, "Which practical skills have you learned?", "THE OLD WAYS") as anything in skillsets
+		skillchoice = tgui_input_list(H, "Which practical skills have you learned?", "THE OLD WAYS", skillsets)
 
 	switch(skillchoice)
 		if("Herbalist")
